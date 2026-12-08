@@ -1,6 +1,13 @@
 ---
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { profile } from "../../data/profile";
+
+const pdf = await readFile(`public${profile.cv}`);
+// Refresh the browser cache whenever the published PDF changes.
+const version = createHash("sha256").update(pdf).digest("hex").slice(0, 12);
+const cvUrl = `${profile.cv}?v=${version}`;
 ---
 
 <BaseLayout title="CV | Liming Zheng">
@@ -8,7 +15,7 @@ import { profile } from "../../data/profile";
   <h1>CV</h1>
   <p class="lead">Liming Zheng's current curriculum vitae.</p>
   <div class="actions">
-    <a class="button primary" href={profile.cv}>Download CV</a>
+    <a class="button primary" href={cvUrl}>Download CV</a>
   </div>
-  <iframe class="pdf-frame" src={profile.cv} title="Liming Zheng CV"></iframe>
+  <iframe class="pdf-frame" src={cvUrl} title="Liming Zheng CV"></iframe>
 </BaseLayout>
