@@ -2,7 +2,7 @@ export const profile = {
   name: "Liming Zheng",
   nameZh: "郑黎明",
   domain: "limingzheng.com",
-  role: "Researcher in bio-inspired aerial robotics and morphing aircraft. Ph.D. in Aerospace Engineering, TU Delft (2026).",
+  role: "Postdoctoral researcher in bio-inspired aerial robotics and morphing aircraft at MAVLab, TU Delft.",
   affiliation: "Delft University of Technology",
   labs: [
     { name: "MAVLab", url: "https://mavlab.tudelft.nl/" },
